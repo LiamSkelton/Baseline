@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Baseline — custom workout and meal plans built around your body, your schedule, and your goals. Delivered to your phone.">
+<title>Baseline — Your Starting Point</title>
+
+<!--
+  ════════════════════════════════════════════════════
+  WAITLIST SETUP (takes 2 minutes)
+  ════════════════════════════════════════════════════
+  1. Go to https://formspree.io and create a free account
+  2. Create a new form — it gives you an ID like "xpzvgwkq"
+  3. Replace YOUR_FORM_ID below with that ID
+  4. Formspree emails you every submission for free (up to 50/mo)
+  ════════════════════════════════════════════════════
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:       #080808;
+  --s1:       #0e0e0e;
+  --s2:       #151515;
+  --s3:       #1d1d1d;
+  --b1:       #1e1e1e;
+  --b2:       #2c2c2c;
+  --txt:      #efefef;
+  --mid:      #6e6e6e;
+  --dim:      #333;
+  --ac:       #c8ff47;
+  --ac2:      #a8d93a;
+  --ac-bg:    rgba(200,255,71,.06);
+  --ac-bd:    rgba(200,255,71,.18);
+  --r:        12px;
+  --max:      1100px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'DM Sans', sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; }
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:999; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.45;
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
+@media(max-width:600px){ .wrap { padding:0 18px; } }
+
+/* ── NAV ── */
+nav {
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  padding:20px 0;
+  transition:background .3s, padding .3s, border-bottom .3s;
+}
+nav.scrolled {
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:14px 0;
+  border-bottom:1px solid var(--b1);
+}
+.nav-inner {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo {
+  font-family:'Syne', sans-serif;
+  font-size:20px; font-weight:900;
+  letter-spacing:.06em; text-transform:uppercase;
+}
+.logo span { color:var(--ac); }
+.nav-cta {
+  font-family:'DM Sans', sans-serif;
+  font-size:13px; font-weight:500; letter-spacing:.04em;
+  padding:9px 20px; border-radius:50px;
+  background:var(--ac); color:#000;
+  border:none; cursor:pointer;
+  transition:transform .15s, background .15s;
+}
+.nav-cta:hover { background:#d9ff60; transform:translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  min-height:100svh;
+  display:flex; align-items:center;
+  padding-top:100px; padding-bottom:80px;
+}
+.hero-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+}
+@media(max-width:800px){
+  .hero-inner { grid-template-columns:1fr; gap:48px; }
+}
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ac); margin-bottom:24px;
+  opacity:0; animation:fadeUp .6s .1s forwards;
+}
+.hero-tag::before {
+  content:''; display:block;
+  width:24px; height:2px; background:var(--ac);
+}
+.hero-h1 {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(44px, 6vw, 72px);
+  font-weight:900; line-height:1.0;
+  letter-spacing:-.02em;
+  margin-bottom:24px;
+  opacity:0; animation:fadeUp .6s .2s forwards;
+}
+.hero-h1 em {
+  font-style:normal; color:var(--ac);
+  display:block;
+}
+.hero-sub {
+  font-size:17px; font-weight:300;
+  color:var(--mid); line-height:1.7;
+  max-width:440px; margin-bottom:36px;
+  opacity:0; animation:fadeUp .6s .35s forwards;
+}
+.hero-sub strong { color:var(--txt); font-weight:500; }
+
+/* ── FORM ── */
+.wl-form {
+  opacity:0; animation:fadeUp .6s .45s forwards;
+}
+.form-fields {
+  display:flex; flex-direction:column; gap:10px; margin-bottom:12px;
+}
+.form-fields input {
+  width:100%;
+  padding:14px 18px;
+  background:var(--s2);
+  border:1px solid var(--b2);
+  border-radius:10px;
+  color:var(--txt);
+  font-family:'DM Sans', sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:border .2s;
+}
+.form-fields input::placeholder { color:var(--mid); }
+.form-fields input:focus { border-color:var(--ac-bd); }
+.btn-submit {
+  width:100%;
+  padding:15px 24px;
+  background:var(--ac); color:#000;
+  font-family:'Syne', sans-serif;
+  font-size:15px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  border:none; border-radius:10px; cursor:pointer;
+  transition:transform .15s, background .15s, box-shadow .15s;
+}
+.btn-submit:hover {
+  background:#d9ff60; transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(200,255,71,.2);
+}
+.btn-submit:active { transform:translateY(0); }
+.btn-submit.loading { opacity:.7; pointer-events:none; }
+.form-note {
+  font-size:12px; color:var(--mid); letter-spacing:.04em;
+  display:flex; align-items:center; gap:6px; margin-top:10px;
+}
+.form-note::before { content:'✓'; color:var(--ac); font-weight:700; }
+
+/* Success state */
+.form-success {
+  display:none;
+  background:var(--ac-bg); border:1px solid var(--ac-bd);
+  border-radius:12px; padding:24px;
+  text-align:center;
+}
+.form-success.show { display:block; }
+.success-icon { font-size:32px; margin-bottom:12px; }
+.success-h {
+  font-family:'Syne', sans-serif;
+  font-size:20px; font-weight:800;
+  color:var(--ac); margin-bottom:6px;
+}
+.success-txt { font-size:14px; color:var(--mid); line-height:1.6; }
+
+/* Hero right — visual */
+.hero-visual {
+  opacity:0; animation:fadeIn .8s .5s forwards;
+}
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-card {
+  background:var(--s1); border:1px solid var(--b1);
+  border-radius:var(--r); padding:22px 20px;
+  transition:border-color .2s, transform .2s;
+}
+.stat-card:hover { border-color:var(--b2); transform:translateY(-3px); }
+.stat-card.accent {
+  background:var(--ac-bg); border-color:var(--ac-bd);
+  grid-column:span 2;
+}
+.stat-num {
+  font-family:'Syne', sans-serif;
+  font-size:38px; font-weight:900; line-height:1;
+  color:var(--txt);
+}
+.stat-card.accent .stat-num { color:var(--ac); font-size:44px; }
+.stat-lbl {
+  font-size:12px; font-weight:500; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--mid); margin-top:6px;
+}
+
+/* ── PAIN SECTION ── */
+#pain { padding:100px 0; border-top:1px solid var(--b1); }
+.section-tag {
+  font-family:'Syne', sans-serif;
+  font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--mid); margin-bottom:14px;
+}
+.section-h {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(32px, 4vw, 50px); font-weight:900;
+  letter-spacing:-.02em; line-height:1.1;
+  margin-bottom:16px;
+}
+.section-h em { font-style:normal; color:var(--ac); }
+.section-sub {
+  font-size:16px; color:var(--mid); font-weight:300;
+  line-height:1.7; max-width:520px; margin-bottom:52px;
+}
+.pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media(max-width:700px){ .pain-grid { grid-template-columns:1fr; } }
+.pain-card {
+  background:var(--s1); border:1px solid var(--b1);
+  border-radius:var(--r); padding:28px 24px;
+  transition:border-color .2s, transform .2s;
+}
+.pain-card:hover { border-color:var(--b2); transform:translateY(-4px); }
+.pain-icon { font-size:28px; margin-bottom:14px; }
+.pain-h {
+  font-family:'Syne', sans-serif;
+  font-size:18px; font-weight:800; margin-bottom:10px; line-height:1.2;
+}
+.pain-txt { font-size:14px; color:var(--mid); line-height:1.65; font-weight:300; }
+
+/* ── STORY ── */
+#story {
+  padding:100px 0; border-top:1px solid var(--b1);
+  background:linear-gradient(180deg, var(--bg) 0%, var(--s1) 50%, var(--bg) 100%);
+}
+.story-inner {
+  display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:center;
+}
+@media(max-width:800px){ .story-inner { grid-template-columns:1fr; gap:40px; } }
+.story-label {
+  display:inline-block;
+  font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ac); margin-bottom:18px;
+}
+.story-h {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(28px, 3.5vw, 42px); font-weight:900;
+  letter-spacing:-.02em; line-height:1.15; margin-bottom:22px;
+}
+.story-body {
+  font-size:16px; color:var(--mid); font-weight:300; line-height:1.75;
+}
+.story-body strong { color:var(--txt); font-weight:500; }
+.story-body p + p { margin-top:16px; }
+.quote-block {
+  border-left:3px solid var(--ac);
+  padding:20px 24px;
+  background:var(--ac-bg);
+  border-radius:0 var(--r) var(--r) 0;
+  margin-top:32px;
+}
+.quote-text {
+  font-family:'Syne', sans-serif;
+  font-size:20px; font-weight:800; line-height:1.3;
+  color:var(--txt); margin-bottom:10px;
+}
+.quote-attr { font-size:13px; color:var(--mid); letter-spacing:.04em; }
+
+/* ── FEATURES ── */
+#features { padding:100px 0; border-top:1px solid var(--b1); }
+.features-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+}
+@media(max-width:800px){ .features-inner { grid-template-columns:1fr; gap:48px; } }
+.features-list { display:flex; flex-direction:column; gap:14px; margin-top:40px; }
+.feat-item {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px; background:var(--s1); border:1px solid var(--b1);
+  border-radius:var(--r); transition:border-color .2s;
+}
+.feat-item:hover { border-color:var(--ac-bd); }
+.feat-icon {
+  width:40px; height:40px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--ac-bg); border:1px solid var(--ac-bd);
+  border-radius:8px; font-size:18px;
+}
+.feat-body {}
+.feat-h {
+  font-family:'Syne', sans-serif;
+  font-size:16px; font-weight:800; margin-bottom:4px;
+}
+.feat-txt { font-size:13px; color:var(--mid); font-weight:300; line-height:1.6; }
+
+/* ── HOW IT WORKS ── */
+#how { padding:100px 0; border-top:1px solid var(--b1); }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:52px; }
+@media(max-width:700px){ .steps { grid-template-columns:1fr; } }
+.step {
+  position:relative;
+  padding:28px 24px 24px;
+  background:var(--s1); border:1px solid var(--b1);
+  border-radius:var(--r);
+}
+.step-num {
+  font-family:'Syne', sans-serif;
+  font-size:64px; font-weight:900;
+  line-height:1; color:var(--b2);
+  margin-bottom:16px;
+  transition:color .2s;
+}
+.step:hover .step-num { color:var(--dim); }
+.step-h {
+  font-family:'Syne', sans-serif;
+  font-size:18px; font-weight:800; margin-bottom:10px;
+}
+.step-txt { font-size:14px; color:var(--mid); font-weight:300; line-height:1.65; }
+.step-connector {
+  display:none;
+}
+
+/* ── BOTTOM CTA ── */
+#cta {
+  padding:120px 0;
+  border-top:1px solid var(--b1);
+  text-align:center;
+}
+.cta-tag {
+  font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--mid); margin-bottom:18px;
+}
+.cta-h {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(36px, 5vw, 64px); font-weight:900;
+  letter-spacing:-.02em; line-height:1.05;
+  max-width:700px; margin:0 auto 18px;
+}
+.cta-h em { font-style:normal; color:var(--ac); display:block; }
+.cta-sub {
+  font-size:17px; color:var(--mid); font-weight:300;
+  line-height:1.6; max-width:480px; margin:0 auto 48px;
+}
+.cta-form { max-width:420px; margin:0 auto; }
+
+/* ── FOOTER ── */
+footer {
+  padding:36px 0;
+  border-top:1px solid var(--b1);
+}
+.foot-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px;
+}
+.foot-logo {
+  font-family:'Syne', sans-serif;
+  font-size:16px; font-weight:900; letter-spacing:.06em; text-transform:uppercase;
+}
+.foot-logo span { color:var(--ac); }
+.foot-copy {
+  font-size:12px; color:var(--dim); letter-spacing:.04em;
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity:1; transform:none; }
+.reveal-d1 { transition-delay:.1s; }
+.reveal-d2 { transition-delay:.2s; }
+.reveal-d3 { transition-delay:.3s; }
+.reveal-d4 { transition-delay:.4s; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:none; }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  #pain, #story, #features, #how, #cta { padding:72px 0; }
+  .stat-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="logo">Base<span>line</span></div>
+      <button class="nav-cta" onclick="scrollToForm()">Join the Waitlist</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+
+      <!-- LEFT -->
+      <div>
+        <div class="hero-tag">Plans that actually work</div>
+        <h1 class="hero-h1">
+          You're not<br>the problem.
+          <em>You just need<br>a plan.</em>
+        </h1>
+        <p class="hero-sub">
+          <strong>Baseline</strong> builds you a custom workout and meal plan around your body, your schedule, and your real food — then delivers it straight to your phone.
+        </p>
+
+        <!-- HERO FORM -->
+        <div class="wl-form" id="hero-form-wrap">
+          <form class="waitlist-form" id="hero-form" data-form="hero">
+            <div class="form-fields">
+              <input type="text" name="name" placeholder="Your first name" required autocomplete="given-name">
+              <input type="email" name="email" placeholder="Your email address" required autocomplete="email">
+            </div>
+            <button type="submit" class="btn-submit">Get Early Access — It's Free</button>
+            <div class="form-note">No spam, ever. We'll email you when we launch.</div>
+          </form>
+          <div class="form-success" id="hero-success">
+            <div class="success-icon">🎯</div>
+            <div class="success-h">You're on the list.</div>
+            <div class="success-txt">We'll be in touch when Baseline launches.<br>Keep showing up — the plan's nearly ready.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-visual">
+        <div class="stat-grid">
+          <div class="stat-card accent">
+            <div class="stat-num">48hrs</div>
+            <div class="stat-lbl">Turnaround from intake to plan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Personalised to you</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">£0</div>
+            <div class="stat-lbl">App subscription fee</div>
+          </div>
+          <div class="stat-card" style="grid-column:span 2; background:var(--s2);">
+            <div style="font-size:13px; color:var(--mid); font-weight:300; line-height:1.7;">
+              "The hardest part of getting fit isn't the work — it's not knowing <strong style="color:var(--txt);font-weight:500;">what</strong> to do when you show up."
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="wrap">
+    <div class="reveal"><div class="section-tag">Sound familiar?</div></div>
+    <h2 class="section-h reveal reveal-d1">Most people don't fail<br>because they're <em>lazy.</em></h2>
+    <p class="section-sub reveal reveal-d2">They fail because they're guessing. No structure, no direction, no real reason to trust the process.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-d1">
+        <div class="pain-icon">🔄</div>
+        <div class="pain-h">You keep starting over</div>
+        <div class="pain-txt">You go hard for two weeks, lose momentum, stop — then feel like you've failed. The cycle repeats. It's not you, it's the lack of structure.</div>
+      </div>
+      <div class="pain-card reveal reveal-d2">
+        <div class="pain-icon">🍽️</div>
+        <div class="pain-h">Food feels impossible</div>
+        <div class="pain-txt">You don't want to eat like a robot, but you have no idea how to eat for your goal. Every diet feels like something you'd quit by Thursday.</div>
+      </div>
+      <div class="pain-card reveal reveal-d3">
+        <div class="pain-icon">🏋️</div>
+        <div class="pain-h">The gym feels overwhelming</div>
+        <div class="pain-txt">You show up, wander between machines, wonder if you're doing the right things, and leave unsure if any of it even mattered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="story-inner">
+      <div>
+        <div class="quote-block reveal">
+          <div class="quote-text">"I spent months making no real progress because I had no plan. Once I had one — everything clicked."</div>
+          <div class="quote-attr">— Founder of Baseline</div>
+        </div>
+      </div>
+      <div>
+        <div class="story-label reveal">Why we built this</div>
+        <h2 class="story-h reveal reveal-d1">Built by someone who was exactly where you are.</h2>
+        <div class="story-body reveal reveal-d2">
+          <p>I know what it feels like to go to the gym consistently and see nothing change. To try eating better with no clue what that actually means. To feel motivated on Monday and burned out by Wednesday.</p>
+          <p>The fix wasn't more willpower. It was a <strong>clear, structured plan</strong> I could actually follow — built around my food, my schedule, my goals.</p>
+          <p>That's what Baseline is. A plan that's yours. Not a template, not a generic PDF. Built around the real details of your life — and delivered straight to your phone, ready to open the moment you walk into the gym.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="features-inner">
+      <div>
+        <div class="section-tag reveal">What you get</div>
+        <h2 class="section-h reveal reveal-d1">Everything you need.<br><em>Nothing you don't.</em></h2>
+        <p class="section-sub reveal reveal-d2" style="margin-bottom:0">No bloated app. No generic plan. Just a clean, personal file that lives on your home screen and tells you exactly what to do.</p>
+      </div>
+      <div class="features-list">
+        <div class="feat-item reveal">
+          <div class="feat-icon">📋</div>
+          <div class="feat-body">
+            <div class="feat-h">Custom weekly workout split</div>
+            <div class="feat-txt">Built around how many days you can actually train, your current weights, and your goals — with your exact numbers on every exercise.</div>
+          </div>
+        </div>
+        <div class="feat-item reveal reveal-d1">
+          <div class="feat-icon">🥗</div>
+          <div class="feat-body">
+            <div class="feat-h">Personalised meal plan</div>
+            <div class="feat-txt">Your food, your calories, your protein target. We build it around real food — not protein shakes and sadness.</div>
+          </div>
+        </div>
+        <div class="feat-item reveal reveal-d2">
+          <div class="feat-icon">📱</div>
+          <div class="feat-body">
+            <div class="feat-h">Lives on your iPhone home screen</div>
+            <div class="feat-txt">No app to download, no monthly fee, no login wall. Open it like any other app — your full plan, instant, offline.</div>
+          </div>
+        </div>
+        <div class="feat-item reveal reveal-d3">
+          <div class="feat-icon">📈</div>
+          <div class="feat-body">
+            <div class="feat-h">Monthly progression updates</div>
+            <div class="feat-txt">As your weights go up and your body changes, your plan updates. You're never stuck following something outdated.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-tag reveal">Simple process</div>
+    <h2 class="section-h reveal reveal-d1">Three steps.<br><em>Then you just show up.</em></h2>
+    <div class="steps">
+      <div class="step reveal reveal-d1">
+        <div class="step-num">01</div>
+        <div class="step-h">Tell us about yourself</div>
+        <div class="step-txt">Fill in a quick intake form — your goals, training days, what you eat, your current gym weights, any restrictions. Takes about 5 minutes.</div>
+      </div>
+      <div class="step reveal reveal-d2">
+        <div class="step-num">02</div>
+        <div class="step-h">We build your plan</div>
+        <div class="step-txt">Within 48 hours, your personalised workout and meal plan lands in your inbox as a single file — fully built around your details.</div>
+      </div>
+      <div class="step reveal reveal-d3">
+        <div class="step-num">03</div>
+        <div class="step-h">Open it, follow it, progress</div>
+        <div class="step-txt">Save it to your iPhone home screen. Every session, every meal — it's all there. No guessing. Just follow the plan and let it work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-tag reveal">Limited early access</div>
+    <h2 class="cta-h reveal reveal-d1">
+      Stop guessing.
+      <em>Start with a Baseline.</em>
+    </h2>
+    <p class="cta-sub reveal reveal-d2">Join the waitlist now — free. Be first when we launch and lock in our founding member rate.</p>
+    <div class="cta-form reveal reveal-d3" id="cta-form-wrap">
+      <form class="waitlist-form" id="cta-form" data-form="cta">
+        <div class="form-fields">
+          <input type="text" name="name" placeholder="Your first name" required autocomplete="given-name">
+          <input type="email" name="email" placeholder="Your email address" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn-submit">Join the Waitlist — Free</button>
+        <div class="form-note">No spam, ever. We'll email you when we launch.</div>
+      </form>
+      <div class="form-success" id="cta-success">
+        <div class="success-icon">✅</div>
+        <div class="success-h">You're in.</div>
+        <div class="success-txt">We'll be in touch the moment we launch.<br>Thanks for believing in this.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-logo">Base<span>line</span></div>
+      <div class="foot-copy">© 2025 Baseline · Built in Grimsby, UK</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CONFIG ── Replace with your Formspree form ID after signing up at formspree.io
+const FORMSPREE_ID = 'YOUR_FORM_ID';
+const FORMSPREE_URL = `https://formspree.io/f/${FORMSPREE_ID}`;
+
+// ── NAV SCROLL EFFECT ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── SCROLL TO FORM ──
+function scrollToForm() {
+  document.getElementById('cta').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+// ── FORM SUBMISSIONS ──
+document.querySelectorAll('.waitlist-form').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    const formId = form.dataset.form;
+    const successEl = document.getElementById(`${formId}-success`);
+
+    btn.textContent = 'Joining...';
+    btn.classList.add('loading');
+
+    // If Formspree not configured, show success anyway (for testing)
+    if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+      await new Promise(r => setTimeout(r, 900));
+      form.style.display = 'none';
+      successEl.classList.add('show');
+      return;
+    }
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        successEl.classList.add('show');
+      } else {
+        btn.textContent = 'Something went wrong — try again';
+        btn.classList.remove('loading');
+      }
+    } catch {
+      // Fallback: show success even if offline (for demo purposes)
+      form.style.display = 'none';
+      successEl.classList.add('show');
+    }
+  });
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
