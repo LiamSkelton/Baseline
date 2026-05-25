@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hair by Laura — Award-winning hair salon in Grimsby. Specialists in hair extensions, keratin treatments, and blonding services.">
+<title>Hair by Laura — Grimsby's Award-Winning Hair Salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ── */
+:root {
+  --bg:     #0c0a08;
+  --s1:     #141210;
+  --s2:     #1c1916;
+  --s3:     #252018;
+  --b1:     #2a2420;
+  --b2:     #3a3228;
+  --txt:    #f5f0eb;
+  --mid:    #8a7d70;
+  --dim:    #4a4038;
+  --gold:   #c9a96e;
+  --gold2:  #e8cc9a;
+  --gold-bg: rgba(201,169,110,.07);
+  --gold-bd: rgba(201,169,110,.2);
+  --cream:  #f5ede0;
+  --r:      2px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── GRAIN ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: .5;
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+@media(max-width:600px){ .wrap { padding: 0 20px; } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  padding: 22px 0;
+  transition: all .4s;
+}
+nav.scrolled {
+  background: rgba(12,10,8,.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--b1);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--txt);
+}
+.nav-logo span { color: var(--gold); font-style: italic; }
+.nav-links {
+  display: flex; align-items: center; gap: 36px; list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--mid);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid var(--gold-bd);
+  color: var(--gold);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; cursor: pointer;
+  transition: all .2s;
+}
+.nav-cta:hover {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+}
+.nav-mobile { display: none; }
+@media(max-width:768px){
+  .nav-links { display: none; }
+  .nav-mobile {
+    display: flex; align-items: center; gap: 16px;
+  }
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100svh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+/* Decorative lines */
+#hero::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; width: 1px;
+  height: 120px; background: linear-gradient(var(--gold), transparent);
+  opacity: .3;
+}
+
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+@media(max-width:768px){
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp .7s .1s forwards;
+}
+.hero-tag::before, .hero-tag::after {
+  content: ''; display: block;
+  width: 30px; height: 1px; background: var(--gold); opacity: .5;
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 600; line-height: 1.1;
+  letter-spacing: -.01em;
+  margin-bottom: 20px;
+  opacity: 0; animation: fadeUp .7s .2s forwards;
+}
+.hero-h1 em {
+  font-style: italic; color: var(--gold); display: block;
+}
+
+.hero-sub {
+  font-size: 16px; font-weight: 300;
+  color: var(--mid); line-height: 1.8;
+  max-width: 420px; margin-bottom: 40px;
+  opacity: 0; animation: fadeUp .7s .35s forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .7s .45s forwards;
+}
+.btn-primary {
+  padding: 16px 36px;
+  background: var(--gold); color: var(--bg);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; border: none; cursor: pointer;
+  transition: all .2s;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+.btn-outline {
+  padding: 16px 36px;
+  background: transparent;
+  border: 1px solid var(--b2); color: var(--mid);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; cursor: pointer;
+  transition: all .2s;
+}
+.btn-outline:hover { border-color: var(--gold-bd); color: var(--gold); }
+
+/* Hero awards strip */
+.hero-awards {
+  display: flex; flex-direction: column; gap: 12px; margin-top: 48px;
+  opacity: 0; animation: fadeUp .7s .55s forwards;
+}
+.award-strip {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  background: var(--gold-bg); border: 1px solid var(--gold-bd);
+}
+.award-icon { font-size: 18px; }
+.award-text {
+  font-size: 11px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold);
+  line-height: 1.4;
+}
+
+/* Hero visual — placeholder image area */
+.hero-visual {
+  position: relative;
+  opacity: 0; animation: fadeIn .9s .4s forwards;
+}
+.hero-img-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  overflow: hidden;
+  max-height: 580px;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: sepia(.15) contrast(1.05);
+}
+.hero-img-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--s2) 0%, var(--s3) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px;
+}
+.hero-img-placeholder .ph-icon { font-size: 48px; opacity: .3; }
+.hero-img-placeholder .ph-txt {
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mid); opacity: .6;
+}
+
+/* Floating badge */
+.hero-badge {
+  position: absolute; bottom: -16px; left: -16px;
+  background: var(--s1); border: 1px solid var(--gold-bd);
+  padding: 16px 20px;
+  min-width: 140px;
+}
+.badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.badge-lbl {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--mid); margin-top: 4px;
+}
+
+/* Decorative corner lines */
+.hero-img-wrap::before, .hero-img-wrap::after {
+  content: '';
+  position: absolute; z-index: 1;
+  width: 40px; height: 40px;
+}
+.hero-img-wrap::before {
+  top: 12px; right: 12px;
+  border-top: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+  opacity: .4;
+}
+.hero-img-wrap::after {
+  bottom: 12px; left: 12px;
+  border-bottom: 1px solid var(--gold);
+  border-left: 1px solid var(--gold);
+  opacity: .4;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex; align-items: center; gap: 20px;
+  padding: 60px 0;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--b1);
+}
+.divider-ornament {
+  font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); opacity: .6; white-space: nowrap;
+}
+
+/* ── SECTION COMMON ── */
+.section-tag {
+  font-size: 11px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-tag::before {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: var(--gold); opacity: .5;
+}
+.section-h {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 600; line-height: 1.2;
+  letter-spacing: -.01em; margin-bottom: 16px;
+}
+.section-h em { font-style: italic; color: var(--gold); }
+.section-sub {
+  font-size: 15px; color: var(--mid); font-weight: 300;
+  line-height: 1.8; max-width: 480px;
+}
+
+/* ── SERVICES ── */
+#services { padding: 100px 0; }
+.services-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+@media(max-width:768px){ .services-inner { grid-template-columns: 1fr; gap: 48px; } }
+
+.services-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 40px; }
+.service-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--b1);
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+}
+.service-item::before {
+  content: '';
+  position: absolute; left: -28px; top: 0; bottom: 0;
+  width: 2px; background: var(--gold);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform .3s;
+}
+.service-item:hover::before { transform: scaleY(1); }
+.service-item:hover .service-name { color: var(--gold); }
+.service-left {}
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600;
+  margin-bottom: 6px; transition: color .2s;
+}
+.service-desc { font-size: 13px; color: var(--mid); line-height: 1.6; max-width: 280px; }
+.service-right { text-align: right; padding-left: 20px; flex-shrink: 0; }
+.service-from {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 2px;
+}
+.service-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600; color: var(--gold);
+}
+
+/* ── AWARDS ── */
+#awards {
+  padding: 100px 0;
+  background: var(--s1);
+  border-top: 1px solid var(--b1);
+  border-bottom: 1px solid var(--b1);
+  text-align: center;
+}
+.awards-tag { justify-content: center; }
+.awards-h { max-width: 600px; margin: 0 auto 56px; text-align: center; }
+.awards-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+@media(max-width:600px){ .awards-grid { grid-template-columns: 1fr; } }
+.award-card {
+  padding: 40px 30px;
+  background: var(--bg);
+  border: 1px solid var(--b1);
+  transition: border-color .3s;
+}
+.award-card:hover { border-color: var(--gold-bd); }
+.award-year {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px; opacity: .7;
+}
+.award-trophy { font-size: 36px; margin-bottom: 14px; }
+.award-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600; line-height: 1.3;
+  margin-bottom: 8px;
+}
+.award-body { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+/* ── GALLERY ── */
+#gallery { padding: 100px 0; }
+.gallery-header { margin-bottom: 48px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 3px;
+}
+@media(max-width:600px){ .gallery-grid { grid-template-columns: 1fr 1fr; } }
+.gallery-item {
+  aspect-ratio: 1;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  overflow: hidden;
+  position: relative; cursor: pointer;
+}
+.gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(12,10,8,.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+}
+.gallery-overlay-txt {
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold);
+}
+.gallery-ph {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--s2), var(--s3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; opacity: .2;
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials {
+  padding: 100px 0;
+  background: var(--s1);
+  border-top: 1px solid var(--b1);
+}
+.test-header { text-align: center; margin-bottom: 56px; }
+.test-header .section-tag { justify-content: center; }
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+@media(max-width:768px){ .test-grid { grid-template-columns: 1fr; } }
+.test-card {
+  background: var(--bg); border: 1px solid var(--b1);
+  padding: 32px 28px;
+  position: relative;
+  transition: border-color .3s;
+}
+.test-card:hover { border-color: var(--gold-bd); }
+.test-stars {
+  color: var(--gold); font-size: 13px; letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.test-quote {
+  font-size: 14px; font-weight: 300; line-height: 1.8;
+  color: #c8bfb5; margin-bottom: 20px;
+  font-style: italic;
+}
+.test-quote::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); opacity: .4; display: block; margin-bottom: 4px; }
+.test-name {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--mid);
+}
+
+/* ── BOOKING ── */
+#booking { padding: 100px 0; }
+.booking-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+@media(max-width:768px){ .booking-inner { grid-template-columns: 1fr; gap: 48px; } }
+
+.booking-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:480px){ .form-row { grid-template-columns: 1fr; } }
+.form-field label {
+  display: block; font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 7px;
+}
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--s2); border: 1px solid var(--b2);
+  color: var(--txt);
+  font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 300;
+  outline: none; transition: border .2s;
+  appearance: none; -webkit-appearance: none;
+}
+.form-field input::placeholder, .form-field textarea::placeholder { color: var(--dim); }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--gold-bd);
+}
+.form-field textarea { resize: vertical; min-height: 90px; }
+.form-note { font-size: 12px; color: var(--dim); line-height: 1.6; }
+
+.info-list { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+.info-item { display: flex; gap: 18px; align-items: flex-start; }
+.info-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: var(--gold-bg); border: 1px solid var(--gold-bd);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.info-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+}
+.info-val { font-size: 14px; color: var(--mid); font-weight: 300; line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid var(--b1);
+  background: var(--s1);
+}
+.foot-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.foot-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+}
+.foot-logo span { color: var(--gold); font-style: italic; }
+.foot-links {
+  display: flex; gap: 28px; list-style: none;
+}
+.foot-links a {
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); transition: color .2s;
+}
+.foot-links a:hover { color: var(--gold); }
+.foot-copy { font-size: 12px; color: var(--dim); }
+
+/* Demo banner */
+.demo-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--gold); color: var(--bg);
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.demo-banner a {
+  color: var(--bg); text-decoration: underline; opacity: .7;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Mobile nav */
+@media(max-width:768px){
+  #booking .booking-inner { gap: 56px; }
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  ✦ This is a demo site — built to show what's possible &nbsp;·&nbsp; <a href="#">Contact us to get yours</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="nav-logo">Hair <span>by Laura</span></div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#booking">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      <div class="nav-mobile">
+        <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Grimsby's Award-Winning Salon</div>
+        <h1 class="hero-h1">
+          Your hair,<br>
+          <em>perfectly done.</em>
+        </h1>
+        <p class="hero-sub">
+          Specialists in hair extensions, keratin straightening, and blonding services. Based in Grimsby — trusted by hundreds of clients.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book an Appointment</button>
+          <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button>
+        </div>
+        <div class="hero-awards">
+          <div class="award-strip">
+            <div class="award-icon">🏆</div>
+            <div class="award-text">Best for Blonde — Hair & Beauty Awards 2024</div>
+          </div>
+          <div class="award-strip">
+            <div class="award-icon">✨</div>
+            <div class="award-text">Hair Extensions Specialist of the Year 2024</div>
+          </div>
+          <div class="award-strip">
+            <div class="award-icon">⭐</div>
+            <div class="award-text">Best New Salon — Hair & Beauty Awards 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <div class="hero-img-placeholder">
+            <div class="ph-icon">💇</div>
+            <div class="ph-txt">Salon Photography</div>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="badge-num">5★</div>
+          <div class="badge-lbl">Google Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="services-inner">
+      <div class="reveal">
+        <div class="section-tag">What we offer</div>
+        <h2 class="section-h">Every service,<br><em>expertly delivered.</em></h2>
+        <p class="section-sub">From a simple cut to a full transformation — each appointment is tailored entirely to you.</p>
+        <div style="margin-top:32px">
+          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Consultation</button>
+        </div>
+      </div>
+
+      <div class="services-grid reveal reveal-d1">
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Hair Extensions</div>
+            <div class="service-desc">Nano rings, tape-ins, and I-tip. Natural movement, lasting results.</div>
+          </div>
+          <div class="service-right">
+            <div class="service-from">from</div>
+            <div class="service-price">£120</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Keratin Treatment</div>
+            <div class="service-desc">Frizz-free, smooth hair for up to 6 months. Transformative results.</div>
+          </div>
+          <div class="service-right">
+            <div class="service-from">from</div>
+            <div class="service-price">£150</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Blonding Services</div>
+            <div class="service-desc">Highlights, balayage, and full colour. Award-winning blonde specialist.</div>
+          </div>
+          <div class="service-right">
+            <div class="service-from">from</div>
+            <div class="service-price">£80</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Hair Botox</div>
+            <div class="service-desc">Deep conditioning treatment for damaged or brittle hair.</div>
+          </div>
+          <div class="service-right">
+            <div class="service-from">from</div>
+            <div class="service-price">£90</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Cut & Style</div>
+            <div class="service-desc">Precision cuts, blow dries, and styling for any occasion.</div>
+          </div>
+          <div class="service-right">
+            <div class="service-from">from</div>
+            <div class="service-price">£35</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="wrap"><div class="divider"><div class="divider-ornament">✦ Est. Grimsby ✦</div></div></div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="wrap">
+    <div class="awards-h">
+      <div class="section-tag awards-tag reveal">Recognition</div>
+      <h2 class="section-h reveal reveal-d1">Recognised for<br><em>excellence.</em></h2>
+      <p class="section-sub reveal reveal-d2" style="margin:0 auto;text-align:center">Three nominations at the 2024 Hair & Beauty Awards — because the work speaks for itself.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-year">2024</div>
+        <div class="award-trophy">🏆</div>
+        <div class="award-title">Best for Blonde</div>
+        <div class="award-body">Highly Recommended for outstanding blonding services in the Grimsby area.</div>
+      </div>
+      <div class="award-card reveal reveal-d1">
+        <div class="award-year">2024</div>
+        <div class="award-trophy">✨</div>
+        <div class="award-title">Hair Extensions Specialist of the Year</div>
+        <div class="award-body">Recognised for exceptional extension fitting, technique, and client results.</div>
+      </div>
+      <div class="award-card reveal reveal-d2">
+        <div class="award-year">2024</div>
+        <div class="award-trophy">⭐</div>
+        <div class="award-title">Best New Salon</div>
+        <div class="award-body">Nominated in the salon's opening year — a remarkable early achievement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="gallery-header">
+      <div class="section-tag reveal">Our work</div>
+      <h2 class="section-h reveal reveal-d1">Results that<br><em>speak for themselves.</em></h2>
+    </div>
+    <div class="gallery-grid reveal reveal-d2">
+      <div class="gallery-item tall">
+        <div class="gallery-ph">💇</div>
+        <div class="gallery-overlay"><div class="gallery-overlay-txt">Extensions</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-ph">✨</div>
+        <div class="gallery-overlay"><div class="gallery-overlay-txt">Blonding</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-ph">💛</div>
+        <div class="gallery-overlay"><div class="gallery-overlay-txt">Highlights</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-ph">🌟</div>
+        <div class="gallery-overlay"><div class="gallery-overlay-txt">Keratin</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-ph">💆</div>
+        <div class="gallery-overlay"><div class="gallery-overlay-txt">Styling</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px" class="reveal">
+      <a href="https://www.instagram.com/hairbylauralv/" target="_blank">
+        <button class="btn-outline">See More on Instagram ↗</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="test-header">
+      <div class="section-tag reveal">Client reviews</div>
+      <h2 class="section-h reveal reveal-d1">What clients<br><em>say about Laura.</em></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">Laura came a few minutes after me and somehow worked her miracle magic on my hair. Absolutely over the moon with the outcome and I wouldn't let anyone bleach my hair now.</div>
+        <div class="test-name">Verified Google Review</div>
+      </div>
+      <div class="test-card reveal reveal-d1">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">Laura has transformed my hair. I was embarrassed about my hair but not anymore. She makes you feel so at ease and comfortable. I am completely overwhelmed.</div>
+        <div class="test-name">Verified Google Review</div>
+      </div>
+      <div class="test-card reveal reveal-d2">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">Amazing — she installed my first set of hair extensions and did an incredible job. So friendly and chatty. Will definitely be coming back.</div>
+        <div class="test-name">Verified Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="wrap">
+    <div class="booking-inner">
+      <div>
+        <div class="section-tag reveal">Get in touch</div>
+        <h2 class="section-h reveal reveal-d1">Book your<br><em>appointment.</em></h2>
+        <p class="section-sub reveal reveal-d2" style="margin-bottom:0">Fill in the form and Laura will be in touch to confirm your appointment. Consultations are always welcome.</p>
+
+        <div class="info-list reveal reveal-d2">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">102–104 Haycroft Avenue<br>Grimsby, DN31 2DP</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-val"><a href="tel:+447367485476" style="color:var(--mid)">07367 485476</a></div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Hours</div>
+              <div class="info-val">Mon–Thu: 9am – 7pm<br>Fri: Closed &nbsp;·&nbsp; Sat: Closed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d1">
+        <div class="booking-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>First name</label>
+              <input type="text" placeholder="Your name">
+            </div>
+            <div class="form-field">
+              <label>Phone number</label>
+              <input type="tel" placeholder="07...">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Email address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-field">
+            <label>Service</label>
+            <select>
+              <option value="">Select a service</option>
+              <option>Hair Extensions</option>
+              <option>Keratin Treatment</option>
+              <option>Blonding / Highlights</option>
+              <option>Hair Botox</option>
+              <option>Cut & Style</option>
+              <option>Consultation</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message (optional)</label>
+            <textarea placeholder="Anything Laura should know before your appointment..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;padding:16px" onclick="this.textContent='Request Sent ✓';this.style.background='#8a7d70'">
+            Send Booking Request
+          </button>
+          <div class="form-note">Laura will confirm your appointment within 24 hours. No payment required upfront.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-logo">Hair <span>by Laura</span></div>
+      <ul class="foot-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="https://www.instagram.com/hairbylauralv/" target="_blank">Instagram</a></li>
+      </ul>
+      <div class="foot-copy">© 2025 Hair by Laura · Grimsby</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
